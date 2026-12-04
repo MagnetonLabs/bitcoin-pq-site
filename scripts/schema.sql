@@ -12,3 +12,5 @@ CREATE TABLE IF NOT EXISTS cursors(id text primary key,value text);
 CREATE TABLE IF NOT EXISTS source_docs(sha text,path text,body text not null,primary key(sha,path));
 
 ALTER TABLE comments ADD COLUMN IF NOT EXISTS answer text;
+
+ALTER TABLE outbox ADD COLUMN IF NOT EXISTS rfc_id text;
