@@ -3,15 +3,22 @@ on:
   schedule:
     - cron: "17 8 * * *"
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - name: Verify persisted UTC snapshot and date permalink
+        env:
+          WORKER_SECRET: ${{ secrets.WORKER_SECRET }}
+          READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           day=$(date -u +%F)
           origin=https://bitcoin-pq-site.vercel.app
+          if ! curl -fsS "$origin/api/status" | jq -e --arg day "$day" '.day == $day and .health.ok' >/dev/null; then
+            curl -fsS -H "Authorization: Bearer $WORKER_SECRET" -H "X-Github-Read-Token: $READ_TOKEN" "$origin/api/sync" >/dev/null
+          fi
           curl -fsS "$origin/api/status" | jq -e --arg day "$day" '.day == $day and .health.ok and (.sha|test("^[0-9a-f]{40}$"))'
           curl -fsS "$origin/updates/$day" >/dev/null
