@@ -4,10 +4,25 @@ import "@fontsource/barlow-condensed/700.css";
 import "@fontsource-variable/inter";
 import "./style.css";
 import { Bitcoin, MessageSquareText, ArrowUpRight } from "lucide-react";
+const socialImage = {
+  url: "/post-quantum-bitcoin.jpg",
+  alt: "Building toward post-quantum Bitcoin. Magneton Labs. A copper Bitcoin emblem engraved with a Merkle tree.",
+};
 export const metadata = {
-  title: { default: "Bitcoin PQ | Magneton Labs", template: "%s · Bitcoin PQ" },
+  metadataBase: new URL("https://bitcoin-pq.magneton.io"),
+  title: {
+    default: "Building toward post-quantum Bitcoin · Magneton Labs",
+    template: "%s · Bitcoin PQ",
+  },
   description:
-    "Daily engineering evidence for the independent Bitcoin post-quantum migration prototype.",
+    "Follow Magneton Labs’ experimental Bitcoin fork as it tests post-quantum spending rules and wallet migration on regtest.",
+  openGraph: {
+    type: "website",
+    siteName: "Bitcoin PQ · Magneton Labs",
+    url: "./",
+    images: [{ ...socialImage, width: 1200, height: 630, type: "image/jpeg" }],
+  },
+  twitter: { card: "summary_large_image", images: [socialImage] },
 };
 export default function Layout({ children }) {
   return (
