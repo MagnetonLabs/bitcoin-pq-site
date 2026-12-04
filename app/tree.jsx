@@ -56,7 +56,7 @@ export default function Tree() {
     return () => observer.disconnect();
   }, []);
   return (
-    <figure>
+    <figure className="merkle-tree">
       <canvas
         ref={ref}
         role="img"

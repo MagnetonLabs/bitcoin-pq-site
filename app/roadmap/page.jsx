@@ -1,3 +1,4 @@
+import Tree from "../tree";
 import { current, Ask, Comments } from "../blocks";
 import {
   pillars,
@@ -38,6 +39,12 @@ export default async function Page() {
             )}
             <Ask text={"What is the evidence for " + p.title + "?"} />
           </div>
+          {p.id === "unspent" && (
+            <details>
+              <summary>How the Merkle tree commits to a spending path</summary>
+              <Tree />
+            </details>
+          )}
           <details>
             <summary>Feedback on this pillar</summary>
             <Comments topic={p.id} />

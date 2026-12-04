@@ -40,7 +40,7 @@ export function Pillars({ s }) {
     <section id="pillars">
       <div className="sectionTitle">
         <h2>Five pillars of migration</h2>
-        <span>Engineering roadmap</span>
+        <Link href="/roadmap">Full roadmap ↗</Link>
       </div>
       <div className="cards">
         {pillars.map((p, i) => {

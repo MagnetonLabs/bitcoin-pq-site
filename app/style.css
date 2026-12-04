@@ -135,12 +135,26 @@ main {
 }
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 280px);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  margin: 0 0 14px;
+  gap: clamp(16px, 2vw, 32px);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
 }
-.eyebrow,
+.hero h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  margin-bottom: 4px;
+}
+.hero .facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 0;
+  border-left: 1px solid var(--line);
+  padding: 0 0 0 16px;
+  gap: 6px 18px;
+}
+.hero + #pillars {
+  margin-top: 12px;
+}
 small,
 time,
 .cardtop span,
@@ -150,18 +164,6 @@ figcaption,
   font-family: ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.02em;
-}
-.eyebrow {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  color: #f9c18a;
-}
-.eyebrow i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--orange);
 }
 h1,
 h2,
@@ -210,20 +212,21 @@ p {
   gap: 6px;
   font-size: 14px;
 }
-.hero figure {
-  margin: 0;
+.merkle-tree {
+  max-width: 480px;
+  margin: 8px 0;
   border: 1px solid #3d4c5a;
   border-radius: 12px;
   background: radial-gradient(ellipse at 66% 60%, #2b2e31, #18232e 65%);
   overflow: hidden;
 }
-.hero canvas {
+.merkle-tree canvas {
   width: 100%;
   height: auto;
   aspect-ratio: 520/270;
   display: block;
 }
-.hero figcaption {
+.merkle-tree figcaption {
   justify-content: space-between;
   padding: 4px 10px;
   background: #18222d;
@@ -426,10 +429,12 @@ footer a {
   }
   .hero {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 8px;
   }
-  .hero figure {
-    display: none;
+  .hero .facts {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 8px 0 0;
   }
   main {
     padding-top: 16px;
@@ -492,10 +497,6 @@ footer a {
   }
 }
 
-.hero .eyebrow {
-  margin: 0 0 5px;
-}
-.hero .primary,
 .agentBtn {
   padding: 7px 12px;
 }
