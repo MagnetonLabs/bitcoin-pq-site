@@ -15,3 +15,4 @@ ALTER TABLE comments ADD COLUMN IF NOT EXISTS answer text;
 
 ALTER TABLE outbox ADD COLUMN IF NOT EXISTS rfc_id text;
 CREATE TABLE IF NOT EXISTS mail_receipts(event_id text primary key,outbox_id text references outbox(id),event_type text not null,occurred timestamptz not null);
+CREATE TABLE IF NOT EXISTS operator_grants(digest text primary key,kind text not null,expires timestamptz not null);
