@@ -1,0 +1,17 @@
+name: Verify daily public snapshot
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify persisted UTC snapshot and date permalink
+        run: |
+          set -euo pipefail
+          day=$(date -u +%F)
+          origin=https://bitcoin-pq-site.vercel.app
+          curl -fsS "$origin/api/status" | jq -e --arg day "$day" '.day == $day and .health.ok and (.sha|test("^[0-9a-f]{40}$"))'
+          curl -fsS "$origin/updates/$day" >/dev/null

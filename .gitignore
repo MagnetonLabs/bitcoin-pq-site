@@ -1,0 +1,8 @@
+node_modules
+.next
+.vercel
+.env*
+!.env.example
+.DS_Store
+playwright-report
+.env*.local

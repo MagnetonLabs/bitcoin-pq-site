@@ -1,0 +1,31 @@
+{
+  "name": "bitcoin-pq-site",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test tests/*.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@vercel/oidc": "^5.0.1",
+    "irc-framework": "^4.14.0",
+    "jose": "^6.2.19",
+    "lucide-react": "^1.87.0",
+    "next": "^16.5.0",
+    "postgres": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svix": "^2.11.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "prettier": "^3.10.2"
+  },
+  "private": true
+}
