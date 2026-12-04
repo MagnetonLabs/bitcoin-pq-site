@@ -1,0 +1,17 @@
+Wallet branch regtest run · 2026-12-04 UTC
+Revision 8a64e4b601cdfcbbdaddc3374a1a65460d1ea150
+Platform Darwin arm64
+
+cmake --build build -j18
+build/test/functional/test_runner.py -j4 feature_p2mr.py feature_pq_sig.py wallet_p2mr.py wallet_p2mr_migrate.py
+
+TEST                   | STATUS    | DURATION
+
+feature_p2mr.py        | ✓ Passed  | 6 s
+feature_pq_sig.py      | ✓ Passed  | 18 s
+wallet_p2mr.py         | ✓ Passed  | 34 s
+wallet_p2mr_migrate.py | ✓ Passed  | 17 s
+
+ALL                    | ✓ Passed  | 75 s (accumulated) 
+Runtime: 34 s
+

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { pillars, repo, source } from "../lib/content.mjs";
 import { db, history } from "../lib/db.mjs";
+import { baseline, ciText } from "../lib/brief.mjs";
 import Feedback from "./feedback";
 export const utc = (t) =>
   new Date(t).toISOString().slice(0, 16).replace("T", " ") + " UTC";
@@ -48,7 +49,6 @@ export function Pillars({ s }) {
             <article className="card" key={p.id}>
               <div className="cardtop">
                 <Icon size={23} />
-                <span>0{i + 1} / 05</span>
               </div>
               <h3>
                 <Link href={"/roadmap#" + p.id}>{p.title}</Link>
@@ -64,21 +64,70 @@ export function Pillars({ s }) {
     </section>
   );
 }
-export function Update({ s }) {
+export function Update({ s, full = false }) {
+  const brief = s.brief || baseline(s);
   return (
     <article className="entry">
-      <time>{s.day}</time>
+      <time dateTime={s.day}>{s.day}</time>
       <div>
         <h3>
-          <Link href={"/updates/" + s.day}>{s.change}</Link>
+          <Link href={"/updates/" + s.day}>{brief.headline}</Link>
         </h3>
-        <p>{s.title}</p>
+        <p>{brief.intro}</p>
+        {full &&
+          brief.items.map((item) => (
+            <div className="finding" key={item.title}>
+              <h4>{item.title}</h4>
+              <p>{item.body}</p>
+              <div className="links">
+                {item.links.map((link) => (
+                  <a key={link.url} href={link.url}>
+                    {link.title} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        {full &&
+          [
+            ["Consensus", s.ci],
+            ["Wallet", s.walletCI],
+          ].map(
+            ([name, ci]) =>
+              ci && (
+                <details key={name}>
+                  <summary>
+                    {name} CI · {ciText(ci)}
+                  </summary>
+                  <ul>
+                    {ci.jobs?.map((job) => (
+                      <li key={job.url}>
+                        <a href={job.url}>{job.name}</a> · {job.state}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={ci.url}>GitHub workflow ↗</a>
+                </details>
+              ),
+          )}
         <div className="links">
-          <a href={s.url}>{s.sha.slice(0, 10)} ↗</a>
-          {s.ci ? (
-            <a href={s.ci.url}>PQ CI · {s.ci.state} ↗</a>
-          ) : (
-            <span>No CI run recorded</span>
+          {!full && (
+            <Link href={"/updates/" + s.day}>
+              Read the engineering report ↗
+            </Link>
+          )}
+          {full && (
+            <a href={s.url}>Consensus revision {s.sha.slice(0, 10)} ↗</a>
+          )}
+          {s.wallet && full && (
+            <a href={repo + "/commit/" + s.wallet}>
+              Wallet revision {s.wallet.slice(0, 10)} ↗
+            </a>
+          )}
+          {s.localTests && (
+            <a href={s.localTests.url}>
+              {s.localTests.count} local regtest checks passed ↗
+            </a>
           )}
           {s.compare && <a href={s.compare}>Compare commits ↗</a>}
         </div>
@@ -115,11 +164,15 @@ export function Facts({ s }) {
     <div className="facts">
       {[
         ["Network", s.labels[4], source(s, 4)],
-        ["Tracked branch", s.branch, repo + "/tree/" + s.sha],
-        ["PQ CI", s.ci?.state || "No run", s.ci?.url || repo + "/actions"],
+        ["Consensus CI", ciText(s.ci), s.ci?.url || repo + "/actions"],
         [
-          "Releases",
-          s.releases.length ? s.releases[0].title : "None published",
+          "Wallet branch CI",
+          s.walletCI ? ciText(s.walletCI) : "No run recorded",
+          s.walletCI?.url || repo + "/actions",
+        ],
+        [
+          "Release",
+          s.releases[0]?.title || "Experimental · unreleased",
           repo + "/releases",
         ],
       ].map(([a, b, l]) => (

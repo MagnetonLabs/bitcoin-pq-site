@@ -14,8 +14,9 @@ export default async function Home() {
           </p>
           <h1>Bitcoin’s post‑quantum migration</h1>
           <p className="intro">
-            Follow the code, tests and open questions behind a quantum-resistant
-            Bitcoin.
+            {s.walletEvidence
+              ? "The fork verifies post-quantum spends on regtest. Its wallet branch can receive test coins, sign spends and preview a migration before broadcasting."
+              : "Track post-quantum spending rules, wallet support and test results in the Magneton Labs fork."}
           </p>
           <div className="actions">
             <Link className="primary" href="/roadmap">

@@ -7,13 +7,13 @@ export default async function Page() {
   return (
     <>
       <h1>Daily updates</h1>
-      <p className="intro">A dated record of the public fork.</p>
+
       <div className="links">
         <Fresh s={rows[0]} />
         <a href="/feed.xml">Subscribe via RSS ↗</a>
       </div>
-      {rows.map((s) => (
-        <Update key={s.day} s={s} />
+      {rows.map((s, i) => (
+        <Update key={s.day} s={s} full={i === 0} />
       ))}
     </>
   );

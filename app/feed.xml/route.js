@@ -11,9 +11,9 @@ export async function GET() {
         .map(
           (s) =>
             "<item><title>" +
-            escape(s.day + " · " + s.change) +
+            escape(s.day + " · " + (s.brief?.headline || s.change)) +
             "</title><description>" +
-            escape(s.title) +
+            escape(s.brief?.intro || s.title) +
             "</description><link>" +
             site() +
             "/updates/" +

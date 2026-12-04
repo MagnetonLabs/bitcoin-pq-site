@@ -304,7 +304,7 @@ section {
 }
 .entry {
   display: grid;
-  grid-template-columns: minmax(90px, 15%) 1fr;
+  grid-template-columns: minmax(90px, 8em) minmax(0, 1fr);
   gap: 18px;
   border-top: 1px solid var(--line);
   padding: 22px 0;
@@ -405,7 +405,11 @@ footer a {
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
-  .nav, main, footer { width: calc(100% - 28px); }
+  .nav,
+  main,
+  footer {
+    width: calc(100% - 28px);
+  }
   .nav {
     gap: 12px;
     flex-wrap: wrap;
@@ -488,5 +492,22 @@ footer a {
   }
 }
 
-.hero .eyebrow { margin: 0 0 5px; }
-.hero .primary, .agentBtn { padding: 7px 12px; }
+.hero .eyebrow {
+  margin: 0 0 5px;
+}
+.hero .primary,
+.agentBtn {
+  padding: 7px 12px;
+}
+
+.finding {
+  margin: 14px 0;
+  border-left: 2px solid var(--line);
+  padding-left: 12px;
+}
+.finding h4 {
+  margin: 0;
+}
+.entry li {
+  overflow-wrap: anywhere;
+}

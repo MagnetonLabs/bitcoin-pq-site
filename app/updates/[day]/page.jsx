@@ -10,27 +10,29 @@ export default async function Page({ params }) {
   const s = r.payload;
   return (
     <>
-      <h1>Daily snapshot</h1>
-      <Update s={s} />
+      <h1>Daily engineering report</h1>
+      <Update s={s} full />
       <Facts s={s} />
       {[
         ["Open pull requests", s.prs],
         ["Recently merged", s.merged],
         ["Published releases", s.releases],
-      ].map(([k, items]) => (
-        <section key={k}>
-          <h2>{k}</h2>
-          {items.length ? (
-            items.map((p) => (
-              <p key={p.url}>
-                <a href={p.url}>{p.title} ↗</a>
-              </p>
-            ))
-          ) : (
-            <p>None recorded in this snapshot.</p>
-          )}
-        </section>
-      ))}
+      ]
+        .filter(([, items]) => items.length)
+        .map(([k, items]) => (
+          <section key={k}>
+            <h2>{k}</h2>
+            {items.length ? (
+              items.map((p) => (
+                <p key={p.url}>
+                  <a href={p.url}>{p.title} ↗</a>
+                </p>
+              ))
+            ) : (
+              <p>None recorded in this snapshot.</p>
+            )}
+          </section>
+        ))}
       <Ask text={"Explain the snapshot for " + day} />
       <Comments topic={day} />
     </>
