@@ -1,6 +1,6 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
-const origin = process.argv[2] || "https://bitcoin-pq-site.vercel.app";
+const origin = process.argv[2] || "https://bitcoin-pq.magneton.io";
 const b = await chromium.launch({ channel: "chrome" });
 try {
   const page = await b.newPage();

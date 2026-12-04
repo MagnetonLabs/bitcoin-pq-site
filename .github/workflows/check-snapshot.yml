@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           day=$(date -u +%F)
-          origin=https://bitcoin-pq-site.vercel.app
+          origin=https://bitcoin-pq.magneton.io
           if ! curl -fsS "$origin/api/status" | jq -e --arg day "$day" '.day == $day and .health.ok' >/dev/null; then
             curl -fsS -H "Authorization: Bearer $WORKER_SECRET" -H "X-Github-Read-Token: $READ_TOKEN" "$origin/api/sync" >/dev/null
           fi

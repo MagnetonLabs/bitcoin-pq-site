@@ -15,7 +15,10 @@ export async function POST(r) {
       keys,
       {
         issuer: "https://accounts.google.com",
-        audience: site() + "/api/gmail-push",
+        audience:
+          new URL(r.url).hostname === "bitcoin-pq-site.vercel.app"
+            ? "https://bitcoin-pq-site.vercel.app/api/gmail-push"
+            : site() + "/api/gmail-push",
       },
     );
     if (payload.email !== expected || payload.email_verified !== true)

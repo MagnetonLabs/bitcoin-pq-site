@@ -1,6 +1,6 @@
 # Bitcoin PQ
 
-Independent Magneton Labs migration status, roadmap and public evidence agent. Production runs at https://bitcoin-pq-site.vercel.app. The fork being tracked is https://github.com/MagnetonLabs/bitcoin-pq.
+Independent Magneton Labs migration status, roadmap and public evidence agent. Production runs at https://bitcoin-pq.magneton.io. The fork being tracked is https://github.com/MagnetonLabs/bitcoin-pq.
 
 ## Development
 
