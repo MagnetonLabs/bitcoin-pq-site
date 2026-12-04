@@ -31,9 +31,9 @@ header {
 .nav,
 main,
 footer {
-  max-width: 1240px;
+  width: min(calc(100% - 48px), 1440px);
   margin: auto;
-  padding: 0 5%;
+  padding: 0;
 }
 .nav,
 nav,
@@ -52,7 +52,7 @@ figcaption {
   align-items: center;
 }
 .nav {
-  min-height: 78px;
+  min-height: 56px;
   gap: 36px;
 }
 .brand {
@@ -129,16 +129,16 @@ button:disabled {
   outline-offset: 4px;
 }
 main {
-  padding-top: 54px;
+  padding-top: 20px;
   padding-bottom: 80px;
   min-height: 73vh;
 }
 .hero {
   display: grid;
-  grid-template-columns: 1.14fr 1fr;
-  gap: 6%;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 280px);
+  gap: 24px;
   align-items: center;
-  margin: 8px 0 42px;
+  margin: 0 0 14px;
 }
 .eyebrow,
 small,
@@ -171,12 +171,12 @@ h3 {
   margin: 0 0 0.34em;
 }
 h1 {
-  font-size: clamp(52px, 6.8vw, 87px);
+  font-size: clamp(36px, 3.6vw, 54px);
   letter-spacing: -0.024em;
   max-width: 900px;
 }
 h2 {
-  font-size: clamp(35px, 4.2vw, 49px);
+  font-size: clamp(28px, 2.4vw, 36px);
 }
 h3 {
   font-size: 29px;
@@ -191,7 +191,9 @@ p {
   max-width: 54ch;
 }
 .hero .intro {
-  max-width: 41ch;
+  max-width: 76ch;
+  font-size: 16px;
+  margin: 0;
 }
 .actions,
 .links {
@@ -199,7 +201,7 @@ p {
   flex-wrap: wrap;
 }
 .actions {
-  margin: 23px 0;
+  margin: 10px 0;
 }
 .actions a,
 .links a {
@@ -223,7 +225,7 @@ p {
 }
 .hero figcaption {
   justify-content: space-between;
-  padding: 11px 19px;
+  padding: 4px 10px;
   background: #18222d;
   border-top: 1px solid var(--line);
   color: var(--dim);
@@ -232,7 +234,7 @@ p {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-block: 1px solid var(--line);
-  padding: 18px 0;
+  padding: 8px 0;
   gap: 12px;
 }
 .facts a {
@@ -255,7 +257,7 @@ time,
   color: var(--dim);
 }
 section {
-  margin: 48px 0 0;
+  margin: 22px 0 0;
 }
 .sectionTitle,
 .cardtop {
@@ -266,11 +268,11 @@ section {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 .card {
   background: var(--panel);
-  padding: 20px 16px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 9px;
   display: flex;
@@ -278,7 +280,7 @@ section {
 }
 .cardtop {
   color: var(--orange);
-  margin-bottom: 27px;
+  margin-bottom: 8px;
 }
 .cardtop span {
   color: var(--weak);
@@ -292,7 +294,7 @@ section {
 .card p {
   font-size: 14px;
   line-height: 1.55;
-  margin: 6px 0 20px;
+  margin: 4px 0 9px;
 }
 .status {
   margin-top: auto;
@@ -403,10 +405,11 @@ footer a {
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
+  .nav, main, footer { width: calc(100% - 28px); }
   .nav {
     gap: 12px;
     flex-wrap: wrap;
-    padding-block: 14px;
+    padding-block: 8px;
   }
   nav {
     order: 3;
@@ -422,10 +425,10 @@ footer a {
     gap: 14px;
   }
   .hero figure {
-    max-width: 480px;
+    display: none;
   }
   main {
-    padding-top: 32px;
+    padding-top: 16px;
   }
   .cards {
     grid-template-columns: 1fr 1fr;
@@ -484,3 +487,6 @@ footer a {
     scroll-behavior: auto;
   }
 }
+
+.hero .eyebrow { margin: 0 0 5px; }
+.hero .primary, .agentBtn { padding: 7px 12px; }
