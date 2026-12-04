@@ -29,7 +29,7 @@ export async function POST(request) {
     ) {
       if (row.state !== "published")
         await sql`update outbox set state='delivery_issue' where id=${row.id}`;
-      await sql`insert into cases(id,reason) values(${"resend:" + id},${"Provider reported " + event.type + "; inspect the recipient-level receipt before retrying."}) on conflict do nothing`;
+      await sql`insert into cases(id,reason) values(${(row.id.startsWith("alert:") ? "receipt:alert:" : "resend:") + id},${"Provider reported " + event.type + "; inspect the recipient-level receipt before retrying."}) on conflict do nothing`;
     }
   });
   return Response.json({ ok: true });

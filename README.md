@@ -8,7 +8,7 @@ Use Node 24 and npm ci. Link the Vercel project and pull its environment into a 
 
 ## Operation
 
-Vercel schedules the daily GitHub snapshot at 06:00 UTC. GitHub Actions wakes the authenticated production worker every 15 minutes. Scheduled times are best effort. GH_READ_TOKEN may be set to a project-specific read-only token for GitHub API quota. Reruns of the daily snapshot upsert the UTC day. Snapshot content and source links are tied to the observed branch SHA.
+Vercel schedules the daily GitHub snapshot at 06:00 UTC. Vercel wakes the authenticated production worker every 15 minutes. GitHub Actions supplies a six-hour fallback and a manual trigger. Scheduled times are best effort. GH_READ_TOKEN may be set to a project-specific read-only token for GitHub API quota. Reruns of the daily snapshot upsert the UTC day. Snapshot content and source links are tied to the observed branch SHA.
 
 Set RESEND_API_KEY for a verified magneton.io sender. For read access configure GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN using Gmail readonly scope for mlong@magneton.io. MX stays on Google. Mail is sent through Resend with the monitored mailbox as Reply-To. The worker checks the Gmail profile and reads only threads matching the project subject with a matching reference to an agent message. Direct inquiries sent to mlong+bitcoin-pq@magneton.io also qualify when Gmail reports DMARC pass. It does not index inbox contents in the public chatbot.
 
@@ -29,3 +29,5 @@ Resend delivery events use the signed endpoint `/api/resend` with RESEND_WEBHOOK
 For explicitly permitted IRC use set IRC_CHANNEL_AUTHORIZED=true on the worker, and run `node scripts/irc.mjs` on a persistent host with DATABASE_URL, IRC_CHANNEL_AUTHORIZED, IRC_AGENT_NICK and IRC_SASL_PASSWORD. The adapter restricts messages to #bitcoin-core-dev.
 
 Run `node scripts/validate-worker.mjs` for the conversation acceptance suite. It creates a fresh Unix-socket-only local Postgres cluster, checks its data directory and database user, and mocks every external transport. Run `node scripts/check-site.mjs` for public viewport and offline-document checks.
+
+The owner console at /manage emails a single-use sign-in link only to the monitored mailbox. It shows communication receipts, moderation cases and escalations.
