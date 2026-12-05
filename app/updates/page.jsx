@@ -22,6 +22,8 @@ export default async function Page() {
         <Update
           key={s.day}
           s={s}
+          prev={rows[i + 1]}
+          live={i === 0 ? live : undefined}
           full={i === 0}
           milestones={i === 0 ? milestones : []}
         />

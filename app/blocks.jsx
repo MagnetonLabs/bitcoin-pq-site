@@ -8,7 +8,7 @@ import {
   ArrowUpRight,
   MessagesSquare,
 } from "lucide-react";
-import { pillars, repo, source } from "../lib/content.mjs";
+import { compareLinks, pillars, repo, source } from "../lib/content.mjs";
 import { db, history } from "../lib/db.mjs";
 import { baseline, ciText } from "../lib/brief.mjs";
 import Feedback from "./feedback";
@@ -18,6 +18,11 @@ export async function current() {
   const [s] = await history(1);
   if (!s) throw Error("First sync pending");
   return s;
+}
+export async function previous(day) {
+  const [r] =
+    await db`select payload from snapshots where day < ${day} order by day desc limit 1`;
+  return r?.payload || null;
 }
 export function Ask({ text }) {
   return (
@@ -93,7 +98,7 @@ export function Pillars({ s }) {
     </section>
   );
 }
-export function Update({ s, full = false, milestones = [] }) {
+export function Update({ s, prev, live, full = false, milestones = [] }) {
   const brief = s.brief || baseline(s);
   return (
     <article className="entry">
@@ -159,7 +164,11 @@ export function Update({ s, full = false, milestones = [] }) {
               {s.localTests.count} local regtest checks passed ↗
             </a>
           )}
-          {s.compare && <a href={s.compare}>Compare commits ↗</a>}
+          {compareLinks(s, prev, live).map((link) => (
+            <a key={link.url} href={link.url}>
+              {link.title} ↗
+            </a>
+          ))}
         </div>
         {full && brief.written && (
           <small>Report text written · {utc(brief.written)}</small>
