@@ -295,7 +295,11 @@ test(
     await t.test(
       "replays and same-outcome reruns do not call the model again",
       async () => {
-        await send("workflow_run", run({}));
+        const version = (await liveStatus()).version;
+        const replay = await send("workflow_run", run({}));
+        assert.equal(replay.body.changed, false);
+        assert.equal(github.calls, 4, "a replayed finished run reads nothing");
+        assert.equal((await liveStatus()).version, version);
         github.jobs["100/2"] = apiJobs(6);
         await send("workflow_run", run({ run_attempt: 2 }));
         assert.equal(model.calls, 1);
