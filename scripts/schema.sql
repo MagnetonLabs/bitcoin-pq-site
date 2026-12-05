@@ -16,3 +16,7 @@ ALTER TABLE comments ADD COLUMN IF NOT EXISTS answer text;
 ALTER TABLE outbox ADD COLUMN IF NOT EXISTS rfc_id text;
 CREATE TABLE IF NOT EXISTS mail_receipts(event_id text primary key,outbox_id text references outbox(id),event_type text not null,occurred timestamptz not null);
 CREATE TABLE IF NOT EXISTS operator_grants(digest text primary key,kind text not null,expires timestamptz not null);
+
+CREATE TABLE IF NOT EXISTS live(branch text primary key,state jsonb not null,updated timestamptz not null default now());
+CREATE TABLE IF NOT EXISTS github_deliveries(id text primary key,event text not null,received timestamptz not null default now());
+CREATE TABLE IF NOT EXISTS milestones(key text primary key,day date not null,created timestamptz not null default now(),entry jsonb);
