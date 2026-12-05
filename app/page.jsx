@@ -1,8 +1,14 @@
 import Link from "next/link";
 import { current, Facts, Pillars, Fresh, Update } from "./blocks";
+import { liveStatus, milestonesFor } from "../lib/live.mjs";
+import LiveRefresh from "./live";
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const s = await current();
+  const [live, milestones] = await Promise.all([
+    liveStatus(),
+    milestonesFor(s.day),
+  ]);
   return (
     <>
       <div className="hero">
@@ -15,7 +21,7 @@ export default async function Home() {
             <a href="#latest">Latest report ↓</a>
           </p>
         </div>
-        <Facts s={s} />
+        <Facts s={s} live={live} />
       </div>
       <Pillars s={s} />
       <section id="latest">
@@ -23,10 +29,11 @@ export default async function Home() {
           <h2>Latest repository update</h2>
           <Link href="/updates">All updates ↗</Link>
         </div>
-        <Update s={s} />
+        <Update s={s} milestones={milestones} />
         <small>
-          <Fresh s={s} />
+          <Fresh s={s} live={live} />
         </small>
+        <LiveRefresh version={live.version} />
       </section>
     </>
   );
