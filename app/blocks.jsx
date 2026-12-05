@@ -24,14 +24,43 @@ export function Ask({ text }) {
     <Link href={"/ask?q=" + encodeURIComponent(text)}>Ask about this ↗</Link>
   );
 }
-export async function Fresh({ s }) {
+export async function Fresh({ s, live }) {
   const [h] = await db`select ok from health where id='github'`;
   return (
     <span>
       Last successful check · {utc(s.checked)}
+      {live?.version > s.checked &&
+        " · Live GitHub status · " + utc(live.version)}
       {(!h?.ok || Date.now() - Date.parse(s.checked) > 36 * 3600000) &&
         " · Showing last available snapshot"}
     </span>
+  );
+}
+const roleNames = {
+  consensus: "Consensus branch",
+  wallet: "Wallet development branch",
+};
+function Milestones({ items }) {
+  if (!items?.length) return null;
+  return (
+    <div className="events">
+      {items.map((m) => (
+        <div className="finding" key={m.title + m.at}>
+          <small>
+            {utc(m.at)} · {roleNames[m.role] || m.branch} · {m.network}
+          </small>
+          <h4>{m.title}</h4>
+          <p>{m.sentence}</p>
+          <div className="links">
+            {m.links.map((link) => (
+              <a key={link.url} href={link.url}>
+                {link.title} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 export function Pillars({ s }) {
@@ -64,7 +93,7 @@ export function Pillars({ s }) {
     </section>
   );
 }
-export function Update({ s, full = false }) {
+export function Update({ s, full = false, milestones = [] }) {
   const brief = s.brief || baseline(s);
   return (
     <article className="entry">
@@ -74,6 +103,7 @@ export function Update({ s, full = false }) {
           <Link href={"/updates/" + s.day}>{brief.headline}</Link>
         </h3>
         <p>{brief.intro}</p>
+        <Milestones items={milestones} />
         {full &&
           brief.items.map((item) => (
             <div className="finding" key={item.title}>
@@ -131,6 +161,9 @@ export function Update({ s, full = false }) {
           )}
           {s.compare && <a href={s.compare}>Compare commits ↗</a>}
         </div>
+        {full && brief.written && (
+          <small>Report text written · {utc(brief.written)}</small>
+        )}
       </div>
     </article>
   );
@@ -159,17 +192,28 @@ export async function Comments({ topic }) {
     </section>
   );
 }
-export function Facts({ s }) {
+// With live status, CI facts follow the newest branch heads reported by
+// GitHub events; dated reports pass no live status and stay as recorded.
+function ciFact(name, ci, head) {
+  return [
+    name + (head ? " · " + head.slice(0, 7) : ""),
+    ci ? ciText(ci) : head ? "Waiting for a run" : "No run recorded",
+    ci?.url || repo + "/actions",
+  ];
+}
+export function Facts({ s, live }) {
+  const consensus = live?.consensus,
+    wallet = live?.wallet;
   return (
     <div className="facts">
       {[
         ["Network", s.labels[4], source(s, 4)],
-        ["Consensus CI", ciText(s.ci), s.ci?.url || repo + "/actions"],
-        [
-          "Wallet branch CI",
-          s.walletCI ? ciText(s.walletCI) : "No run recorded",
-          s.walletCI?.url || repo + "/actions",
-        ],
+        consensus
+          ? ciFact("Consensus CI", consensus.ci, consensus.head)
+          : ciFact("Consensus CI", s.ci),
+        wallet
+          ? ciFact("Wallet branch CI", wallet.ci, wallet.head)
+          : ciFact("Wallet branch CI", s.walletCI),
         [
           "Release",
           s.releases[0]?.title || "Experimental · unreleased",

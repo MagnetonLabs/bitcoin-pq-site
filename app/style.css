@@ -512,3 +512,6 @@ footer a {
 .entry li {
   overflow-wrap: anywhere;
 }
+.events .finding small {
+  display: block;
+}

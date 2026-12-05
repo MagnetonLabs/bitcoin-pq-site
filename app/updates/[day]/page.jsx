@@ -1,5 +1,6 @@
 import { db } from "../../../lib/db.mjs";
 import { Update, Facts, Ask, Comments } from "../../blocks";
+import { milestonesFor } from "../../../lib/live.mjs";
 import { notFound } from "next/navigation";
 export const dynamic = "force-dynamic";
 export default async function Page({ params }) {
@@ -8,10 +9,11 @@ export default async function Page({ params }) {
   const [r] = await db`select payload from snapshots where day::text=${day}`;
   if (!r) notFound();
   const s = r.payload;
+  const milestones = await milestonesFor(day);
   return (
     <>
       <h1>Daily engineering report</h1>
-      <Update s={s} full />
+      <Update s={s} full milestones={milestones} />
       <Facts s={s} />
       {[
         ["Open pull requests", s.prs],
